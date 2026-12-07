@@ -1,34 +1,29 @@
 # LAB 21 · Báo cáo (1 trang)
 
-Nhóm: [điền tên thành viên] · Máy: [điền: Colab T4 / GPU / Mac / CPU] · Adapter: [điền: live do nhóm train / recorded của GV]
-Đường: [điền: LogiX / tự do: dữ liệu của nhóm, benchmark của nhóm, hay cả hai] · Model: [điền: Qwen3-0.6B hoặc model nhóm chọn]
-Repo: [điền tên repo theo SUBMISSION.md] · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: [điền, hoặc "không"]
+Nhóm: Nguyễn Minh Đức (cá nhân) · Máy: Colab T4 · Adapter: live do tôi train
+Đường: LogiX · Model: Qwen/Qwen3-0.6B
+Repo: K5-L3B-Track3-Day21-NguyenMinhDuc-2A202603751-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
+Link adapter / GGUF: chưa có tại thời điểm commit này · Công cụ AI đã dùng: Claude Code (viết notebook Colab và script phụ, soạn nháp nhận xét và báo cáo, gỡ lỗi)
+
+> **Bản nộp tạm:** các bước 3 và 4 đang chạy trên Colab, số liệu chưa được đưa vào repo.
 
 ## 1 · Mask audit
-[viết 2–3 câu: phần nào được tính loss, phần nào bị loại, vì sao]
+Chỉ 37 / 1194 token (3.1%) mang loss: quyết định cuối `<tool_call>…</tool_call>` và `<|im_end|>`.
+System prompt, câu người dùng, các lượt trước và tool result chỉ là context. Tool result bị loại vì đó là dữ liệu
+hệ thống trả về; train lên nó là dạy model tự bịa kết quả. Chi tiết: `mask_audit.md`.
 
 ## 2 · Train
-Config: [điền r, α, target modules, lr, epochs] · rows: [số] · thời gian: [số] phút.
-[viết 1–2 câu: loss nói gì, và vì sao không dùng nó để kết luận]
+Config: r = 16, α = 32, target all-linear, lr 2e-4, 1 epoch, contract tool. Dữ liệu lọc theo verdict, khử trùng,
+mỗi quyết định một dòng, tách theo `task_id` (task dev không vào train).
+Loss không được dùng để kết luận: loss giảm không chứng minh model làm đúng task, chỉ pass trên dev mới trả lời được.
 
-## 3 · Base vs adapted trên cùng dev task / benchmark item IDs (k = [số])
-
-| | prompt | pass^k | tokens / solved |
-|---|---|---|---|
-| base (prompt tốt nhất) | [điền mode] | [số] | [số] |
-| adapted | zero | [số] | [số] |
-| regression: contract còn lại | base → adapted | [số] → [số] | |
-
-Kết luận: [viết: train có thắng prompt mạnh nhất không, trên contract nào, đổi lại cái gì]
+## 3 · Base vs adapted trên cùng dev task IDs
+Chưa có số trong repo tại thời điểm commit này.
+Prompt many-shot không chạy được: hết bộ nhớ GPU (CUDA out of memory) trên T4, nên baseline chỉ chọn giữa `zero` và `few`.
 
 ## 4 · Export
-| file | MB | pass^k |
-|---|---|---|
-| trước export (HF) | — | [số] |
-| [điền file] | [số] | [số] |
-
-[viết 1–2 câu: export có làm mất gì không? template có nằm trong GGUF không?]
+Chưa có số trong repo tại thời điểm commit này.
 
 ## 5 · Điều chúng tôi chưa chắc
-[viết: giới hạn của phép đo: số task, k, một seed, máy khác nhau …]
+Phép đo dự kiến chỉ gồm 60 task dev, k = 3, một seed train và một máy. Dữ liệu là synthetic (LogiX-VN hư cấu)
+nên kết quả không nói được model sẽ làm thế nào với yêu cầu thật.
