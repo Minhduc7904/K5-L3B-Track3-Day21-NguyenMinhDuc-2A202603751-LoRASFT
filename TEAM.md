@@ -10,6 +10,6 @@ Tên nhóm: NguyenMinhDuc (cá nhân) · Lớp: L3B · Repo: K5-L3B-Track3-Day21
 
 ## NguyenMinhDuc-2A202603751
 
-- Checkpoint đã làm: CP1, CP2, CP3 (CP4 chưa xong)
-- Đã làm gì: mask audit, train LoRA và so sánh base với adapted trên Colab T4; viết báo cáo, có dùng Claude Code hỗ trợ.
+- Checkpoint đã làm: CP1, CP2, CP3, CP4
+- Đã làm gì: mask audit, train LoRA, so sánh base với adapted và export GGUF trên Colab T4; viết báo cáo, có dùng Claude Code hỗ trợ.
 - Đóng góp: 100%
