@@ -10,3 +10,7 @@ out/
 .DS_Store
 data/custom/
 examples/free/orders.jsonl
+
+# downloaded Drive folder (adapters, raw results): never commit
+lab21-*/
+lab21*.zip
