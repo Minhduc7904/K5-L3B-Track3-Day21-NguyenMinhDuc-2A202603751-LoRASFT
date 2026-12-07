@@ -34,7 +34,9 @@ Trên SQL, nơi không train, không thấy suy giảm: pass^k tăng 0.17 và t�
 vẫn yếu (0.30), và tôi chưa kiểm chứng vì sao train tool-call lại giúp format SQL.
 
 ## 4 · Export
-Chưa có số trong repo tại thời điểm commit này.
+Phần này **không chạy được trước hạn nộp**: Colab lúc đầu không cấp GPU T4, sau đó bước 3 bị CUDA out of memory và phải chạy lại,
+nên không còn đủ thời gian để merge, convert GGUF và chấm lại. Chưa có file GGUF nào được đo, và tôi không kết luận gì
+về việc export có làm mất điểm hay không.
 
 ## 5 · Điều chúng tôi chưa chắc
 Chỉ có 60 task dev, k = 3, một seed train và một máy. Dữ liệu synthetic (LogiX-VN hư cấu); task dev và train có thể
