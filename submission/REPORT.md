@@ -3,7 +3,7 @@
 Nhóm: Nguyễn Minh Đức (cá nhân) · Máy: Colab T4 · Adapter: live do tôi train
 Đường: LogiX · Model: Qwen/Qwen3-0.6B
 Repo: K5-L3B-Track3-Day21-NguyenMinhDuc-2A202603751-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: chưa có tại thời điểm commit này · Công cụ AI đã dùng: Claude Code (viết notebook Colab và script phụ, soạn nháp nhận xét và báo cáo, gỡ lỗi)
+Link adapter / GGUF: [Drive](https://drive.google.com/drive/folders/1JVoj6dmfHjXJA4HeEOcdldze-45LSnmo?usp=sharing) (adapter: `adapters/n21-lora`; file GGUF chưa có) · Công cụ AI đã dùng: Claude Code (viết notebook Colab và script phụ, soạn nháp nhận xét và báo cáo, gỡ lỗi)
 
 ## 1 · Mask audit
 Chỉ 37 / 1194 token (3.1%) mang loss: quyết định cuối `<tool_call>…</tool_call>` và `<|im_end|>`.
